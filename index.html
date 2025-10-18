@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulir Validasi</title>
+  <style>
+    /* Tampilan utama halaman */
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #e3f2fd, #f1f8e9);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    /* Desain form agar tampak besar dan elegan */
+    form {
+      background: #ffffff;
+      padding: 80px 100px;
+      border-radius: 30px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      width: 950px;
+    }
+
+    /* Judul form */
+    h2 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 60px;
+      font-size: 42px;
+      font-weight: 700;
+    }
+
+    /* Label dan input field */
+    label {
+      display: block;
+      margin-bottom: 12px;
+      font-weight: 600;
+      color: #222;
+      font-size: 22px;
+    }
+
+    input {
+      width: 100%;
+      padding: 22px;
+      margin-bottom: 35px;
+      border: 2px solid #ccc;
+      border-radius: 12px;
+      font-size: 20px;
+      transition: 0.3s;
+    }
+
+    /* Efek fokus saat input aktif */
+    input:focus {
+      border-color: #4CAF50;
+      box-shadow: 0 0 12px rgba(76, 175, 80, 0.4);
+      outline: none;
+    }
+
+    /* Tombol kirim */
+    button {
+      width: 100%;
+      background-color: #4CAF50;
+      color: white;
+      padding: 25px;
+      border: none;
+      border-radius: 14px;
+      font-size: 24px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background-color: #43a047;
+      transform: scale(1.04);
+      box-shadow: 0 10px 25px rgba(76, 175, 80, 0.3);
+    }
+
+    /* Responsif untuk tampilan mobile */
+    @media (max-width: 900px) {
+      form {
+        width: 90%;
+        padding: 50px;
+      }
+      h2 {
+        font-size: 34px;
+      }
+      input {
+        font-size: 17px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Formulir utama -->
+  <form id="myForm" onsubmit="return validateForm()">
+    <h2>Formulir Validasi</h2>
+
+    <!-- Input Nama -->
+    <label for="nama">Nama Lengkap:</label>
+    <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap Anda">
+
+    <!-- Input Email -->
+    <label for="email">Email:</label>
+    <input type="text" id="email" name="email" placeholder="contoh: nama@gmail.com">
+
+    <!-- Input Password -->
+    <label for="password">Kata Sandi:</label>
+    <input type="password" id="password" name="password" placeholder="Minimal 8 karakter">
+
+    <button type="submit">Kirim</button>
+  </form>
+
+  <script>
+    /* Fungsi untuk validasi form */
+    function validateForm() {
+      const nama = document.getElementById("nama").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+      
+      //Cek kolom kosong
+      if (!nama || !email || !password) {
+        alert("⚠️ Semua kolom wajib diisi!");
+        return false;
+      }
+
+      //Validasi khusus alamat Gmail
+      const gmailPattern = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+      if (!gmailPattern.test(email)) {
+        alert("❌ Email tidak valid! Gunakan alamat Gmail yang benar.");
+        return false;
+      }
+
+      //Cek panjang password
+      if (password.length < 8) {
+        alert("🔒 Password harus minimal 8 karakter!");
+        return false;
+      }
+
+      //Jika semua valid
+      alert("✅ Formulir berhasil dikirim!");
+      return true;
+    }
+  </script>
+</body>
+</html>
